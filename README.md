@@ -30,6 +30,22 @@ A personal portfolio website hosted on **Amazon S3** using static website hostin
 5. Enabled static website hosting with `index.html` and `error.html`.
 6. Tested the website using the bucket website endpoint.
 
+## Problem I faced: 403 Forbidden
+
+When I first opened the website endpoint, S3 returned an **Access Denied (403 Forbidden)** error.
+
+![Access denied error](ErrorAccessDenied.png)
+
+**Cause:** my first bucket policy allowed public read for `index.html` only, so the other files (`style.css`, `error.html`) stayed private.
+
+**Fix:** I changed the policy's Resource from a single file to the whole bucket by ending it with `/*`:
+
+`"Resource": "arn:aws:s3:::tamilselvi-cloud-portfolio-2026/*"`
+
+After saving the policy, the site loaded with its styling, and the custom error page worked.
+
+**What I learned:** objects in S3 are private by default, and a bucket policy must cover every object that the website needs.
+
 ## What I learned
 
 - The difference between a bucket and an object
