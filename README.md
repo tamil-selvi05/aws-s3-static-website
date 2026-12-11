@@ -46,6 +46,8 @@ After saving the policy, the site loaded with its styling, and the custom error 
 
 **What I learned:** objects in S3 are private by default, and a bucket policy must cover every object that the website needs.
 
+**Live site:** [http://tamilselvi-cloud-portfolio-2026.s3-website.ap-south-2.amazonaws.com](http://tamilselvi-cloud-portfolio-2026.s3-website.ap-south-2.amazonaws.com)
+
 ## What I learned
 
 - The difference between a bucket and an object
